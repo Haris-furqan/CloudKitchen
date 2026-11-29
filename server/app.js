@@ -5,7 +5,7 @@ const app = express();
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json())
 
-app.use('/user',userRouter)
+app.use('/api/auth',userRouter)
 app.use((err,req,res,next)=>
 {
     console.log(err)
