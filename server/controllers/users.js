@@ -1,0 +1,107 @@
+import pool from "../config/db.js"
+import bcrypt from 'bcrypt'
+import {verifyJwt,createToken} from '../helpers/jwt.js'
+import { cleanPhone, isValidPhone } from "../helpers/cleanPhone.js";
+
+
+export async function registerUser(req,res,next)
+{
+    const {name,password,role} = req.body;
+
+    const phone = cleanPhone(req.body.phone);
+    if (!isValidPhone(phone)) 
+    {
+        return res.status(400).send({ error: "Enter a valid phone number like 03001234567" });  
+    }
+
+    if(role!=='customer' && role!=='rider')
+    {
+        return res.status(400).send({error:"Role canot be outside of 'rider' or 'customer'"});
+    }
+
+    if(!name || !phone || !password || !role)
+    {
+        return res.status(400).send({error:"Incomplete data"});
+    }
+
+    const password_hash = await bcrypt.hash(password,10);
+    try
+    {
+        const values = [name,phone,password_hash,role]
+        const result = await pool.query('INSERT INTO USERS(name,phone,password_hash,role) VALUES($1,$2,$3,$4) RETURNING id',values);
+        return res.status(201).send({message:"User Successfully registered ",id:result.rows[0].id})
+    }
+
+    catch(err)
+    {
+        if(err.code==='23505')
+        {
+            return res.status(409).send({error:"A user of this phone number already exists"})
+        }
+        next(err);
+    }
+}
+
+export async function getProfile(req,res,next)
+{
+    const token = req.body.token;
+    const {id} = verifyJwt(token);
+
+    try
+    {
+        const result = await pool.query("SELECT phone,name,role FROM users WHERE id=$1",[id]);
+        if(result.rowCount===0)
+        {
+            return res.status(404).send({message:"User Not found"})
+        }
+        res.status(200).send({message:"User Profile found",user:result.rows[0]})
+    }
+    catch(err)
+    {
+        next(err);
+    }
+
+
+}
+
+export async function login(req,res,next)
+{
+    const {password} = req.body;
+    const phone = cleanPhone(req.body.phone);
+    if(!phone || !password)
+    {
+        return res.status(400).send({message:"Invalid Form Data"})
+    }
+
+    if (!isValidPhone(phone)) 
+    {
+        return res.status(400).send({ error: "Enter a valid phone number like 03001234567" });  
+    }
+    try
+    {
+        const userResult = await pool.query("SELECT * FROM users WHERE phone=$1",[phone]);
+        if(userResult.rowCount===0)
+        {
+            return res.status(404).send({message:"No user exists with this phone number"})
+        }   
+        const isPasswordCorrect = await bcrypt.compare(password,userResult.rows[0].password_hash);
+        if(!isPasswordCorrect)
+        {
+            return res.status(401).send({message:"User UnAuthorized"});
+        }
+        try
+        {
+            const {id,role} = userResult.rows[0];
+            const jwtToken = await  createToken({id,role});
+            return res.status(200).send({token:jwtToken,message:"Token Generated Successfully"});
+        }
+        catch(err)
+        {
+            return res.status(500).send({message:"Could not generate token"})
+        }
+    }
+    catch(err)
+    {
+        next(err);
+    }
+}
