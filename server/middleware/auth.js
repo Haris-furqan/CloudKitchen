@@ -20,3 +20,16 @@ export async function verifyToken(req, res, next) {
     return res.status(401).send({ error: "Invalid or expired token" });
   }
 }
+
+
+export function requireRole(...roles) {
+  return (req, res, next) => {
+    if (!req.user) {
+      return res.status(401).send({ error: "Not logged in" });
+    }
+    if (!roles.includes(req.user.role)) {
+      return res.status(403).send({ error: "Not allowed" });
+    }
+    next();
+  };
+}

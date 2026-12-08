@@ -2,6 +2,8 @@ import express from 'express'
 import userRouter from './routes/userRouter.js';
 import dotenv from 'dotenv';
 import cors from 'cors'
+import staffRouter from './routes/staff.js';
+import { requireRole, verifyToken } from './middleware/auth.js';
 dotenv.config();
 const app = express();
 
@@ -17,6 +19,7 @@ app.use(
 );
 
 app.use('/api/auth',userRouter)
+app.use('/staff',verifyToken, requireRole("staff"),staffRouter)
 app.use((err,req,res,next)=>
 {
     console.log(err)
