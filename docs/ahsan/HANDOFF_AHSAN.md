@@ -157,6 +157,7 @@ The disposable container was removed after testing. `npm run build` also passed 
 6. Merge the authenticated Socket.IO provider/server and allow `track-order` for the assigned rider as well as the customer and staff.
 7. Seed recipes by menu-item name, not numeric id.
 8. Replace the two adapter lines in `services/teamDeps.js` when stock and emitters merge.
+9. In `config/db.js`, release the client returned by the startup `pool.connect()` check (or use `pool.query('SELECT 1')`). The current connection is never released and prevents scripts from ending naturally.
 
 ## 10. Requests to Ashir
 
@@ -190,6 +191,7 @@ Do not merge all four independently into `main` without preserving that order be
 | Cancelled/rejected rows have no `cancelled_at`, but report counts are ranged. | Range those counts by `created_at`; revenue remains strictly ranged by `delivered_at`. |
 | Staff pending-bill rows must link to the slip, but the original slip route was customer-only. | Moved only `/orders/:id/slip` under a customer-or-staff guard, outside either portal layout. Its back link is role-aware. Other customer routes remain customer-only. |
 | Haris's users table uses `TIMESTAMP` for `created_at`; Ahsan orders require `TIMESTAMPTZ`. | Left Haris's table untouched and used `TIMESTAMPTZ` for all Ahsan time-sensitive tables. |
+| Haris's `config/db.js` opens a startup pool client and never releases it. | Did not edit the teammate file. After all awaited work and cleanup, Ahsan's reset/test runners exit explicitly; Haris should fix the startup check. |
 | The user's configured database is named `cloudkitchen`, not `dev`/`test`. | Did not reset or mutate it. Used a disposable PostgreSQL 16 `cloudkitchen_test` container; every backend test passed, then the container was removed. |
 | Manual browser checks require 390 px and 1280 px. | Production and Ashir-integration builds passed. Local browser automation was blocked by tooling, so a developer still needs to open each route at those two widths before the PR. |
 | UI kit `ConfirmDialog` maps danger tone to its primary red button. | Used the kit unchanged as required. |
@@ -200,7 +202,7 @@ Open confirmation: approve the five extra seed rows and prices before Haris writ
 
 ### Message to Haris
 
-> Ahsan's four branches are ready in this order: frontend-skeleton, menu, orders, reports. Please merge them in that order. Your action items: make `/api/auth/me` return `{ user: { id, name, phone, role } }`; standardize auth errors to `{ error }`; fix the broken GET profile handler; hide raw database messages on 500s; take over `requireRole`; merge Socket.IO/useSocket and let the assigned rider join `track-order`; seed recipes by menu-item name. When stock and socket emitters land, replace only the two export lines in `server/services/teamDeps.js`. I left your auth implementation otherwise untouched.
+> Ahsan's four branches are ready in this order: frontend-skeleton, menu, orders, reports. Please merge them in that order. Your action items: make `/api/auth/me` return `{ user: { id, name, phone, role } }`; standardize auth errors to `{ error }`; fix the broken GET profile handler; hide raw database messages on 500s; release the startup client currently leaked by `config/db.js`; take over `requireRole`; merge Socket.IO/useSocket and let the assigned rider join `track-order`; seed recipes by menu-item name. When stock and socket emitters land, replace only the two export lines in `server/services/teamDeps.js`. I left your auth implementation otherwise untouched.
 
 ### Message to Ashir
 
