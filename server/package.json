@@ -11,6 +11,7 @@
   "type": "module",
   "scripts": {
     "start": "node app.js",
-    "dev": "node --watch app.js"
+    "dev": "node --watch app.js",
+    "db:ahsan": "node scripts/db-ahsan.js"
   }
 }
