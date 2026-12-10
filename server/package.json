@@ -12,6 +12,7 @@
   "scripts": {
     "start": "node app.js",
     "dev": "node --watch app.js",
-    "db:ahsan": "node scripts/db-ahsan.js"
+    "db:ahsan": "node scripts/db-ahsan.js",
+    "test:ahsan": "node scripts/test-ahsan.js"
   }
 }

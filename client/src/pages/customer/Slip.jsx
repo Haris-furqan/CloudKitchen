@@ -3,9 +3,11 @@ import { Link, useParams } from "react-router-dom";
 import api from "../../api";
 import { Button, ErrorMessage, Logo, PageHeader, Spinner, StatusBadge, Ticket, TicketDivider, TicketRow } from "../../components/ui";
 import { formatDateTime, formatMoney, orderNo } from "../../utils/format";
+import { useAuth } from "../../context/AuthContext";
 
 export default function Slip() {
   const { id } = useParams();
+  const { user } = useAuth();
   const [order, setOrder] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -26,7 +28,7 @@ export default function Slip() {
   const stopped = ["cancelled", "rejected"].includes(order.status);
   return (
     <div>
-      <PageHeader back={<Link to={`/orders/${id}`}>← Order details</Link>} title="Payment slip" action={<Button onClick={() => window.print()}>Print or save as PDF</Button>} />
+      <PageHeader back={<Link to={user?.role === "staff" ? "/kitchen/revenue" : `/orders/${id}`}>← {user?.role === "staff" ? "Revenue" : "Order details"}</Link>} title="Payment slip" action={<Button onClick={() => window.print()}>Print or save as PDF</Button>} />
       <div id="payment-slip" className="mx-auto max-w-xl">
         <Ticket>
           <div className="text-center"><Logo className="justify-center" /><p className="mt-2 text-sm text-neutral-600">CloudKitchen, Islamabad</p><h1 className="mt-4 text-xl font-bold">Order {orderNo(order.id)}</h1><p className="text-sm text-neutral-600">{formatDateTime(order.created_at)}</p></div>

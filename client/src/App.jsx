@@ -54,8 +54,11 @@ export default function App() {
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/orders" element={<Orders />} />
           <Route path="/orders/:id" element={<OrderDetail />} />
-          <Route path="/orders/:id/slip" element={<Slip />} />
         </Route>
+      </Route>
+
+      <Route element={<ProtectedRoute roles={["customer", "staff"]} />}>
+        <Route path="/orders/:id/slip" element={<main className="min-h-screen bg-cream px-4 py-6"><Slip /></main>} />
       </Route>
 
       <Route element={<ProtectedRoute roles={["staff"]} />}>
