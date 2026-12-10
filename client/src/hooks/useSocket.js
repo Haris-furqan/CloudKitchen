@@ -10,3 +10,5 @@ export function SocketProvider({ children }) {
 export function useSocket() {
   return useContext(SocketContext);
 }
+
+export default useSocket;

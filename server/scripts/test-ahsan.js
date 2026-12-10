@@ -73,8 +73,16 @@ async function createOrder({ lines, token = customer1Token } = {}) {
 
 async function setState(orderId, status, riderId = null) {
   // Ashir's claim route is not merged, so tests set claim-only states directly.
+  if (status === 'out_for_delivery' && riderId) {
+    await pool.query(
+      `UPDATE orders SET status = 'cancelled', rider_id = NULL
+        WHERE status = 'out_for_delivery' AND rider_id = $1 AND id <> $2
+          AND delivery_address LIKE 'TEST ORDER (ahsan)%'`,
+      [riderId, orderId]
+    );
+  }
   await pool.query(
-    `UPDATE orders SET status = $1, rider_id = $2, delivered_at = CASE WHEN $1 IN ('delivered', 'completed') THEN now() ELSE NULL END,
+    `UPDATE orders SET status = $1::varchar(20), rider_id = $2, delivered_at = CASE WHEN $1::varchar(20) IN ('delivered', 'completed') THEN now() ELSE NULL END,
                        payment_status = 'pending', cancelled_by = NULL, cancel_reason = NULL WHERE id = $3`,
     [status, riderId, orderId]
   );
@@ -277,12 +285,12 @@ try {
   console.error(`✗ test setup: ${error.message}`);
 } finally {
   try { await cleanup(); } catch (error) { failures.push('cleanup'); console.error(`✗ cleanup: ${error.message}`); }
-  await pool.end();
 }
 
 if (failures.length) {
   console.error(`\n${failures.length} check(s) failed: ${failures.join(', ')}`);
-  process.exitCode = 1;
+  process.exit(1);
 } else {
   console.log('\nAll Ahsan checks passed.');
+  process.exit(0);
 }
