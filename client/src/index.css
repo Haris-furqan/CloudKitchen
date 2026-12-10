@@ -1,0 +1,74 @@
+/* CloudKitchen UI Kit v2 - Tailwind CSS 4.
+   Load Poppins with the <link> tags in index.html (see UI_KIT_README.md). */
+@import "tailwindcss";
+
+@page { margin: 12mm; }
+
+@theme {
+  /* Brand colours. Use the names (bg-brand, text-ink), never hex codes in components. */
+  --color-brand: #d62828;        /* red: primary actions, danger, current step */
+  --color-brand-dark: #a61e1e;   /* red hover */
+  --color-brand-light: #fde8e8;  /* red tint: error panels */
+  --color-accent: #f77f00;       /* orange: ready, pending, highlights. Always with black text */
+  --color-accent-dark: #a85400;  /* orange you can put on white as text (passes contrast) */
+  --color-accent-light: #fff1e0; /* orange tint: highlighted rows, icon tiles */
+  --color-ink: #111111;          /* black: text, nav bar, table headers */
+  --color-cream: #fff8f3;        /* page background */
+  --color-line: #eadfd6;         /* warm grey for borders and dividers */
+  --color-success: #1b7f3b;      /* green: delivered, paid, in stock */
+  --color-success-light: #e6f4ea;
+
+  --font-sans: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius-field: 14px;
+  --radius-card: 22px;
+  --radius-modal: 26px;
+
+  --shadow-card: 0 6px 18px rgb(17 17 17 / 0.07);
+  --shadow-modal: 0 18px 40px rgb(17 17 17 / 0.25);
+}
+
+/* Tailwind 4 makes the default border colour currentColor. Make it the warm line colour. */
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-line);
+  }
+
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+  }
+
+  /* Numbers in prices, totals and tables line up. */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Receipt edge for <Ticket>: a torn zig-zag along the bottom. */
+@utility ticket-edge {
+  --tooth: 9px;
+  padding-bottom: calc(var(--tooth) + 1.25rem);
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--tooth)) 100%;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--tooth)) 100%;
+}
+
+/* Hide scrollbars on the horizontal tab and nav strips (they still scroll). */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Printing (payment slip): white page, no masks, no shadows. Hide app chrome with `print:hidden`. */
+@media print {
+  body {
+    background: #fff;
+  }
+  .ticket-edge {
+    -webkit-mask: none;
+    mask: none;
+  }
+}
