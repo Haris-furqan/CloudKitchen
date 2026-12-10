@@ -3,6 +3,7 @@ import userRouter from './routes/userRouter.js';
 import dotenv from 'dotenv';
 import cors from 'cors'
 import menuRouter from './routes/menu.js'; // Ahsan:
+import ordersRouter from './routes/orders.js'; // Ahsan:
 dotenv.config();
 const app = express();
 
@@ -19,6 +20,7 @@ app.use(
 
 app.use('/api/auth',userRouter)
 app.use('/api/menu', menuRouter); // Ahsan:
+app.use('/api/orders', ordersRouter); // Ahsan:
 app.use((err,req,res,next)=>
 {
     console.log(err)

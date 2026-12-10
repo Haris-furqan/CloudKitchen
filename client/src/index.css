@@ -4,6 +4,12 @@
 
 @page { margin: 12mm; }
 
+@media print {
+  body * { visibility: hidden; }
+  #payment-slip, #payment-slip * { visibility: visible; }
+  #payment-slip { position: absolute; inset: 0; width: 100%; }
+}
+
 @theme {
   /* Brand colours. Use the names (bg-brand, text-ink), never hex codes in components. */
   --color-brand: #d62828;        /* red: primary actions, danger, current step */
