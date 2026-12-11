@@ -1,5 +1,5 @@
 import express from 'express'
-import userRouter from './routes/userRouter.js';
+import userRouter from './routes/users.js';
 import dotenv from 'dotenv';
 import cors from 'cors'
 import staffRouter from './routes/staff.js';
@@ -19,7 +19,7 @@ app.use(
 );
 
 app.use('/api/auth',userRouter)
-app.use('/staff',verifyToken, requireRole("staff"),staffRouter)
+app.use('/api/staff',verifyToken, requireRole("staff"),staffRouter)
 app.use((err,req,res,next)=>
 {
     console.log(err)

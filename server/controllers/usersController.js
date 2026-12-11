@@ -38,6 +38,10 @@ export async function registerUser(req,res,next)
         {
             return res.status(409).send({error:"A user of this phone number already exists"})
         }
+        if (err.code === "23514") 
+        {
+            return res.status(400).send({ error: "Invalid data" });
+        }
         next(err);
     }
 }
@@ -97,11 +101,33 @@ export async function login(req,res,next)
         }
         catch(err)
         {
+            console.log(err)
             return res.status(500).send({message:"Could not generate token"})
         }
     }
     catch(err)
     {
         next(err);
+    }
+}
+
+export async function me(req,res,next)
+{
+    try
+    {
+        const result = await pool.query(
+        "SELECT id, name, phone, role FROM users WHERE id = $1",
+        [req.user.id]);
+        
+        if(result.rowCount === 0)
+            {
+                return res.status(401).send({error:"User Not found"})
+            }
+            
+            res.status(200).send({user:result.rows[0]})
+    }
+    catch(err)
+    {
+        next(err)
     }
 }
