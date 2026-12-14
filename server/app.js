@@ -31,10 +31,20 @@ app.get('/', (req, res) => {
   res.send('Hello World');
 });
 
-const PORT = process.env.PORT || 5000;
-app.listen(PORT, (err) => {
-if(err)
-{
-console.log(err)}
-  console.log(`Server running on port `+PORT);
+
+// TEMPORARY: paste into index.js after your routes to test emitters.
+// Delete before submitting.
+import { emitNewOrder, emitLowStock } from "./socket/emmiters.js";
+
+app.post("/api/dev/emit", verifyToken, requireRole("staff"), (req, res) => {
+  emitNewOrder({
+    id: 999, status: "placed", total: 1250, payment_status: "pending",
+    delivery_address: "Test address", customer_name: "Test",
+    items: [{ menu_item_id: 1, name: "Zinger Burger", quantity: 2, unit_price: 625 }],
+  });
+  emitLowStock({ id: 1, name: "Cheese slice", stock_qty: 3,
+                 low_stock_threshold: 20, unit: "pcs" });
+  res.send({ ok: true });
 });
+
+export default app;
