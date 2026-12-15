@@ -4,6 +4,8 @@ import dotenv from 'dotenv';
 import cors from 'cors'
 import staffRouter from './routes/staff.js';
 import { requireRole, verifyToken } from './middleware/auth.js';
+import kitchenRoutes from "./routes/kitchenRoutes.js";
+import inventoryRoutes from "./routes/inventoryRoutes.js"
 dotenv.config();
 const app = express();
 
@@ -20,6 +22,8 @@ app.use(
 
 app.use('/api/auth',userRouter)
 app.use('/api/staff',verifyToken, requireRole("staff"),staffRouter)
+app.use("/api", kitchenRoutes);
+app.use("/api",inventoryRoutes)
 app.use((err,req,res,next)=>
 {
     console.log(err)
@@ -32,19 +36,5 @@ app.get('/', (req, res) => {
 });
 
 
-// TEMPORARY: paste into index.js after your routes to test emitters.
-// Delete before submitting.
-import { emitNewOrder, emitLowStock } from "./socket/emmiters.js";
-
-app.post("/api/dev/emit", verifyToken, requireRole("staff"), (req, res) => {
-  emitNewOrder({
-    id: 999, status: "placed", total: 1250, payment_status: "pending",
-    delivery_address: "Test address", customer_name: "Test",
-    items: [{ menu_item_id: 1, name: "Zinger Burger", quantity: 2, unit_price: 625 }],
-  });
-  emitLowStock({ id: 1, name: "Cheese slice", stock_qty: 3,
-                 low_stock_threshold: 20, unit: "pcs" });
-  res.send({ ok: true });
-});
 
 export default app;
