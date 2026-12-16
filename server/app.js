@@ -1,7 +1,11 @@
 import express from 'express'
-import userRouter from './routes/userRouter.js';
+import userRouter from './routes/users.js';
 import dotenv from 'dotenv';
 import cors from 'cors'
+import staffRouter from './routes/staff.js';
+import { requireRole, verifyToken } from './middleware/auth.js';
+import kitchenRoutes from "./routes/kitchenRoutes.js";
+import inventoryRoutes from "./routes/inventoryRoutes.js"
 dotenv.config();
 const app = express();
 
@@ -17,6 +21,9 @@ app.use(
 );
 
 app.use('/api/auth',userRouter)
+app.use('/api/staff',verifyToken, requireRole("staff"),staffRouter)
+app.use("/api", kitchenRoutes);
+app.use("/api",inventoryRoutes)
 app.use((err,req,res,next)=>
 {
     console.log(err)
@@ -28,10 +35,6 @@ app.get('/', (req, res) => {
   res.send('Hello World');
 });
 
-const PORT = process.env.PORT || 5000;
-app.listen(PORT, (err) => {
-if(err)
-{
-console.log(err)}
-  console.log(`Server running on port `+PORT);
-});
+
+
+export default app;
