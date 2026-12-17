@@ -6,6 +6,7 @@ import staffRouter from './routes/staff.js';
 import { requireRole, verifyToken } from './middleware/auth.js';
 import kitchenRoutes from "./routes/kitchenRoutes.js";
 import inventoryRoutes from "./routes/inventoryRoutes.js"
+import menuRouter from './routes/menu.js'; // Ahsan:
 dotenv.config();
 const app = express();
 
@@ -24,6 +25,7 @@ app.use('/api/auth',userRouter)
 app.use('/api/staff',verifyToken, requireRole("staff"),staffRouter)
 app.use("/api", kitchenRoutes);
 app.use("/api",inventoryRoutes)
+app.use('/api/menu', menuRouter); // Ahsan:
 app.use((err,req,res,next)=>
 {
     console.log(err)
