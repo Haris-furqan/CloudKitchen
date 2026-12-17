@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { query } from 'express-validator';
-import { verifyToken } from '../middleware/verifyToken.js';
+import { verifyToken } from '../middleware/auth.js';
 import { requireRole } from '../middleware/requireRole.js';
 import { validate } from '../middleware/validate.js';
 import { pending, summary, topItems, wastage } from '../controllers/reports.js';
