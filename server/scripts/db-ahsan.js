@@ -22,6 +22,10 @@ try {
   await runFile('seed.sql');
   await runFile('dev_seed_ahsan.sql');
   console.log(`CloudKitchen development data loaded into ${databaseName}.`);
-} finally {
-  await pool.end();
+  // Haris's current db module opens a startup connection without releasing it,
+  // so pool.end() cannot finish. Exit after every awaited query has completed.
+  process.exit(0);
+} catch (error) {
+  console.error(error);
+  process.exit(1);
 }

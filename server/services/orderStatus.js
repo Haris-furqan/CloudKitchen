@@ -47,11 +47,11 @@ export async function changeOrderStatus({ orderId, newStatus, user, cooked, reas
 
     await client.query(
       `UPDATE orders
-          SET status = $1,
-              delivered_at = CASE WHEN $1 = 'delivered' THEN now() ELSE delivered_at END,
-              payment_status = CASE WHEN $1 = 'delivered' AND $2 = true THEN 'paid' ELSE payment_status END,
-              cancelled_by = CASE WHEN $1 IN ('cancelled', 'rejected') THEN $3 ELSE cancelled_by END,
-              cancel_reason = CASE WHEN $1 IN ('cancelled', 'rejected') THEN $4 ELSE cancel_reason END
+          SET status = $1::varchar(20),
+              delivered_at = CASE WHEN $1::varchar(20) = 'delivered' THEN now() ELSE delivered_at END,
+              payment_status = CASE WHEN $1::varchar(20) = 'delivered' AND $2 = true THEN 'paid' ELSE payment_status END,
+              cancelled_by = CASE WHEN $1::varchar(20) IN ('cancelled', 'rejected') THEN $3 ELSE cancelled_by END,
+              cancel_reason = CASE WHEN $1::varchar(20) IN ('cancelled', 'rejected') THEN $4 ELSE cancel_reason END
         WHERE id = $5`,
       [newStatus, cashCollected === true, user.id, reason?.trim() || null, Number(orderId)]
     );
