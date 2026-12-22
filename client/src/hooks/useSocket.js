@@ -11,7 +11,7 @@ function connect(token) {
   if (socket && socketToken === token) return socket;
   if (socket) socket.disconnect();
   socketToken = token;
-  socket = io(import.meta.env.VITE_API_URL, { auth: { token } });
+  socket = io(import.meta.env.VITE_API_URL || "http://localhost:5000", { auth: { token } });
   return socket;
 }
 

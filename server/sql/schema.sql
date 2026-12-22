@@ -1,18 +1,19 @@
 
 -- DROP TABLE IF EXISTS users CASCADE;
 
--- CREATE TABLE users(
+CREATE TABLE IF NOT EXISTS users(
 
--- id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
--- name VARCHAR(255) NOT NULL,
--- phone VARCHAR(11) UNIQUE NOT NULL,
--- password_hash VARCHAR(255) NOT NULL,
--- role VARCHAR(50) NOT NULL,
--- is_online BOOLEAN NOT NULL DEFAULT false,
--- created_at TIMESTAMP DEFAULT NOW() NOT NULL,
--- CHECK (role in ('customer','rider','staff')),
--- CHECK (phone ~ '^03[0-9]{9}$')
--- );
+id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+name VARCHAR(255) NOT NULL,
+phone VARCHAR(11) UNIQUE NOT NULL,
+password_hash VARCHAR(255) NOT NULL,
+role VARCHAR(50) NOT NULL,
+is_online BOOLEAN NOT NULL DEFAULT false,
+created_at TIMESTAMP DEFAULT NOW() NOT NULL,
+CHECK (role in ('customer','rider','staff')),
+CHECK (phone ~ '^03[0-9]{9}$')
+);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS is_online BOOLEAN NOT NULL DEFAULT false;
 
 DROP TABLE IF EXISTS ratings, rider_locations, order_status_history,
   stock_movements, order_items, orders, recipe_items, menu_items,
