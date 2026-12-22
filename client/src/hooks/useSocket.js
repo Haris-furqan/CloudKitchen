@@ -23,7 +23,7 @@ function disconnect() {
 
 // Returns the connected socket, or null while logged out / not ready yet.
 export function useSocket() {
-  const { token } = useAuth();
+  const { token } = useAuth ();
   const [sock, setSock] = useState(null);
 
   useEffect(() => {

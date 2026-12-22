@@ -5,7 +5,7 @@ import App from "./App";
 import "./index.css";
 import { ToastProvider } from "./components/ui";
 import { AuthProvider } from "./context/AuthContext";
-import { SocketProvider } from "./hooks/useSocket";
+import { SocketProvider } from "./context/SocketContext";
 import { CartProvider } from "./context/CartContext";
 
 createRoot(document.getElementById("root")).render(
