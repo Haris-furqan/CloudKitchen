@@ -79,7 +79,7 @@ export default function Staff() {
   ];
 
   return (
-    <div>
+    <div className="px-4 py-6">
       <PageHeader
         title="Staff"
         subtitle="People who can log in to the kitchen."

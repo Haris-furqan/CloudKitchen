@@ -48,8 +48,16 @@ export async function registerUser(req,res,next)
 
 export async function getProfile(req,res,next)
 {
-    const token = req.body.token;
-    const {id} = verifyJwt(token);
+    // Await it: an unhandled rejection here would stop the whole server.
+    let id;
+    try
+    {
+        ({id} = await verifyJwt(req.body?.token));
+    }
+    catch
+    {
+        return res.status(401).send({error:"Invalid or expired token"})
+    }
 
     try
     {

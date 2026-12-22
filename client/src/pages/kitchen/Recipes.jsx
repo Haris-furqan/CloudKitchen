@@ -112,7 +112,7 @@ export default function Recipes() {
   };
 
   return (
-    <div>
+    <div className="px-4 py-6">
       <PageHeader title="Recipes" subtitle="What each menu item uses. Stock is deducted from these amounts when an order is placed." />
 
       {loading ? (

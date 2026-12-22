@@ -21,9 +21,9 @@ export default function KitchenLayout() {
     <div className="min-h-screen bg-cream">
       <TopBar
         left={<Link to="/kitchen/orders"><Logo portal="Kitchen" light /></Link>}
-        right={<><LowStockAlert /><span className="hidden max-w-44 truncate text-sm text-white/80 md:block">{user?.name || user?.phone}</span><Button size="sm" variant="accent" onClick={signOut}>Log out</Button></>}
+        right={<><span className="hidden max-w-44 truncate text-sm text-white/80 md:block">{user?.name || user?.phone}</span><Button size="sm" variant="accent" onClick={signOut}>Log out</Button></>}
       ><NavLinks items={links} /></TopBar>
-      <main className="mx-auto max-w-7xl"><Outlet /></main>
+      <main className="mx-auto max-w-7xl"><div className="px-4 pt-6 empty:hidden"><LowStockAlert /></div><Outlet /></main>
     </div>
   );
 }

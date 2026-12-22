@@ -163,7 +163,7 @@ export default function KitchenOrders() {
   const dialogOrder = dialog?.order;
 
   return (
-    <div>
+    <div className="px-4 py-6">
       <PageHeader title="Kitchen orders" subtitle="New orders appear here instantly." />
 
       {loading ? (

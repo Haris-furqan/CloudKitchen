@@ -160,7 +160,7 @@ export default function Inventory() {
   ];
 
   return (
-    <div>
+    <div className="px-4 py-6">
       <PageHeader
         title="Inventory"
         subtitle="Raw ingredients. Stock drops automatically when orders are placed."

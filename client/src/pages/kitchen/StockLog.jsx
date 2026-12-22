@@ -63,7 +63,7 @@ export default function StockLog() {
   ];
 
   return (
-    <div>
+    <div className="px-4 py-6">
       <PageHeader title="Stock log" subtitle="Every change to stock, newest first." />
 
       <div className="mb-5 grid gap-3 sm:grid-cols-3">

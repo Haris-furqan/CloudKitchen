@@ -14,6 +14,7 @@
     "test:claim": "node scripts/claim-race-test.js",
     "test:smoke": "node scripts/smoke-test.js",
     "start": "node server.js",
+    "seed:demo": "node scripts/seedDemo.js",
     "dev": "node --watch server.js"
   },
   "devDependencies": {
